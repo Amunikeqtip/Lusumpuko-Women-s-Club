@@ -181,7 +181,7 @@ export function SiteFooter({
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#eadfd5] pt-6 text-xs uppercase tracking-[0.18em] text-[#9f8b7c]">
-          <p>© 2026 Lusumbuko Pala. All rights reserved.</p>
+          <p>© 2026 Lusumbuko Women&apos;s Club. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/#footer" className={legalLinkClassName}>
               Privacy Policy

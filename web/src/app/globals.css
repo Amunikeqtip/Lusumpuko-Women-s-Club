@@ -71,3 +71,129 @@ button {
 .impact-delay-3 {
   animation-delay: 0.36s;
 }
+
+@keyframes home-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-hero-drift {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.home-hero-background {
+  animation: home-hero-drift 24s ease-in-out infinite alternate;
+}
+
+.home-hero-item {
+  animation: home-hero-enter 1.15s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.home-hero-item:nth-child(1) {
+  animation-delay: 200ms;
+}
+
+.home-hero-item:nth-child(2) {
+  animation-delay: 550ms;
+}
+
+.home-hero-item:nth-child(3) {
+  animation-delay: 900ms;
+}
+
+.home-hero-item:nth-child(4) {
+  animation-delay: 1.25s;
+}
+
+.has-js .home-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.25, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.has-js .home-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.has-js .home-reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 750ms cubic-bezier(0.2, 0.7, 0.25, 1),
+    transform 750ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.has-js .home-reveal.is-visible .home-reveal-stagger > *,
+.has-js .home-reveal.is-visible.home-reveal-stagger > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-reveal-stagger > *:nth-child(1) {
+  transition-delay: 80ms;
+}
+
+.home-reveal-stagger > *:nth-child(2) {
+  transition-delay: 180ms;
+}
+
+.home-reveal-stagger > *:nth-child(3) {
+  transition-delay: 280ms;
+}
+
+.home-reveal-stagger > *:nth-child(4) {
+  transition-delay: 380ms;
+}
+
+.home-reveal-stagger > *:nth-child(5) {
+  transition-delay: 480ms;
+}
+
+.home-reveal-stagger > *:nth-child(6) {
+  transition-delay: 580ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .home-hero-background,
+  .home-hero-item {
+    animation: none;
+  }
+
+  .home-hero-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .has-js .home-reveal,
+  .has-js .home-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .has-js .home-reveal-stagger > *,
+  .has-js .home-reveal.is-visible .home-reveal-stagger > *,
+  .has-js .home-reveal.is-visible.home-reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

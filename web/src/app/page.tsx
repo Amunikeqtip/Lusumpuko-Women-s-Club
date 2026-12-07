@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { LWC, lwcUrl } from "../lib/lusumpuko-images";
@@ -84,12 +85,47 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 export default function Home() {
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(".home-reveal");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("is-visible"));
+      return;
+    }
+
+    document.documentElement.classList.add("has-js");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+    );
+
+    targets.forEach((target) => observer.observe(target));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("has-js");
+    };
+  }, []);
+
   return (
     <main className="relative isolate bg-[#f7f0e8] text-[#2f241d]">
       <SiteHeader homeHref="#home" variant="home" />
 
       <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0" style={heroBackgroundStyle} />
+        <div
+          className="home-hero-background absolute inset-0"
+          style={heroBackgroundStyle}
+        />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,13,8,0.4)_0%,rgba(23,13,8,0.48)_24%,rgba(23,13,8,0.62)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(231,168,82,0.18),transparent_24%),radial-gradient(circle_at_58%_38%,rgba(111,173,104,0.16),transparent_28%),radial-gradient(circle_at_center,transparent_0%,transparent_38%,rgba(12,7,4,0.32)_72%,rgba(12,7,4,0.68)_100%)]" />
 
@@ -98,21 +134,21 @@ export default function Home() {
             id="home"
             className="mx-auto flex flex-1 items-center justify-center px-4 pb-20 pt-36 text-center sm:px-8 sm:pt-40 lg:px-12"
           >
-            <div className="max-w-4xl text-white">
-              <span className="inline-flex rounded-full border border-white/35 bg-white/12 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-white/90 backdrop-blur">
+            <div className="home-hero-content max-w-4xl text-white">
+              <span className="home-hero-item inline-flex rounded-full border border-white/35 bg-white/12 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-white/90 backdrop-blur">
                 Discover the taste of heritage
               </span>
-              <h1 className="mt-8 font-[family-name:var(--font-display)] text-4xl leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-8xl">
+              <h1 className="home-hero-item mt-8 font-[family-name:var(--font-display)] text-4xl leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-8xl">
                 Experience the Soul
                 <br />
                 of Tradition
               </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/90 sm:text-lg">
+              <p className="home-hero-item mx-auto mt-6 max-w-2xl text-base leading-8 text-white/90 sm:text-lg">
                 Journey through the rich flavors of Tonga, Ndebele, and Shona
                 culinary arts. Authentic Pala, prepared with ancestral wisdom
                 and modern passion.
               </p>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <div className="home-hero-item mt-10 flex flex-wrap items-center justify-center gap-4">
                 <a
                   href="/contact"
                   className="rounded-full bg-[#e15d1f] px-8 py-4 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(225,93,31,0.32)] transition hover:bg-[#c74b11]"
@@ -139,7 +175,7 @@ export default function Home() {
 
       <section
         id="about"
-        className="relative z-0 mx-auto max-w-6xl px-6 py-24 text-center sm:px-8 lg:px-12"
+        className="home-reveal home-reveal-stagger relative z-0 mx-auto max-w-6xl px-6 py-24 text-center sm:px-8 lg:px-12"
       >
         <SectionLabel>Our Cultural Vision</SectionLabel>
         <blockquote className="mx-auto mt-8 max-w-4xl font-[family-name:var(--font-display)] text-3xl leading-tight tracking-[-0.03em] text-[#241711] sm:text-5xl lg:text-6xl">
@@ -147,21 +183,10 @@ export default function Home() {
           Lusumbuko Women&apos;s Club, we are not just serving meals, we are preserving the
           echoes of our ancestors for the generations of tomorrow.&quot;
         </blockquote>
-        <div className="mx-auto mt-10 flex w-fit flex-col items-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#f7d7bc,transparent_26%),linear-gradient(135deg,#6f3f2d,#d59b63)] text-lg font-semibold text-white shadow-[0_14px_28px_rgba(0,0,0,0.12)]">
-            GS
-          </div>
-          <p className="mt-4 text-sm font-semibold text-[#2f241d]">
-            Grace Sibanda
-          </p>
-          <p className="text-xs uppercase tracking-[0.25em] text-[#8d7a6d]">
-            Visionary &amp; Master Chef
-          </p>
-        </div>
       </section>
 
       <section id="menu" className="relative z-0 bg-[#fffaf5] py-20">
-        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+        <div className="home-reveal home-reveal-stagger mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#251711] sm:text-4xl">
@@ -209,7 +234,7 @@ export default function Home() {
                 signature hot chili reduction.
               </p>
 
-              <div className="mt-6 grid gap-4 border-y border-[#f0e6dc] py-5 text-sm text-[#4f4036] sm:grid-cols-2">
+              <div className="home-reveal-stagger mt-6 grid gap-4 border-y border-[#f0e6dc] py-5 text-sm text-[#4f4036] sm:grid-cols-2">
                 <div>
                   <p className="text-[0.68rem] uppercase tracking-[0.3em] text-[#ab9382]">
                     Preparation
@@ -240,7 +265,7 @@ export default function Home() {
         className="relative z-0 overflow-hidden border-y border-[#eadbcf] bg-[linear-gradient(180deg,#2a1810_0%,#1a100c_55%,#140c09_100%)] py-20 text-white"
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(215,90,31,0.18),transparent_34%),radial-gradient(circle_at_82%_70%,rgba(224,160,74,0.12),transparent_30%)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
+        <div className="home-reveal home-reveal-stagger relative mx-auto grid max-w-6xl items-center gap-10 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
           <div className="mx-auto w-full max-w-[320px]">
             <div
               className="rounded-[1.75rem] p-[3px] shadow-[0_28px_70px_rgba(0,0,0,0.45)]"
@@ -281,7 +306,7 @@ export default function Home() {
               shared plates, and the welcome of a real communal table in Victoria
               Falls.
             </p>
-            <ul className="mt-8 space-y-3 text-sm leading-7 text-white/72">
+            <ul className="home-reveal-stagger mt-8 space-y-3 text-sm leading-7 text-white/72">
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d75a1f]" />
                 Traditional dishes served with care and celebration
@@ -314,7 +339,7 @@ export default function Home() {
       </section>
 
       <section id="discover" className="relative z-0 py-20">
-        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+        <div className="home-reveal home-reveal-stagger mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <div className="text-center">
             <h2 className="font-[family-name:var(--font-display)] text-4xl text-[#241711] sm:text-5xl">
               Discover More
@@ -325,17 +350,19 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="home-reveal-stagger mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {discoverCards.map((card) => (
               <article
                 key={card.title}
-                className={`group relative min-h-[280px] overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${card.palette} p-5 text-white shadow-[0_20px_50px_rgba(51,27,9,0.16)]`}
-                style={{
-                  backgroundImage: `${card.image}, linear-gradient(135deg, rgba(21,14,10,0.08), rgba(21,14,10,0.42))`,
-                  backgroundPosition: "center center",
-                  backgroundSize: "cover",
-                }}
+                className={`group relative min-h-[280px] overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${card.palette} p-5 text-white shadow-[0_20px_50px_rgba(51,27,9,0.16)] transition duration-500 ease-out motion-safe:hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(51,27,9,0.22)]`}
               >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+                  style={{
+                    backgroundImage: card.image,
+                  }}
+                />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgba(255,255,255,0.18),transparent_24%),linear-gradient(to_top,rgba(10,7,6,0.78),rgba(10,7,6,0.1))]" />
                 <div className="absolute inset-x-5 bottom-5">
                   <p className="font-[family-name:var(--font-display)] text-2xl">
@@ -344,7 +371,7 @@ export default function Home() {
                   <p className="mt-2 max-w-[16rem] text-sm leading-6 text-white/82">
                     {card.subtitle}
                   </p>
-                  <div className="mt-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-lg transition group-hover:translate-x-1">
+                  <div className="mt-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-lg transition motion-safe:group-hover:translate-x-1">
                     ↗
                   </div>
                 </div>
@@ -355,7 +382,7 @@ export default function Home() {
       </section>
 
       <section className="relative z-0 py-20">
-        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+        <div className="home-reveal home-reveal-stagger mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-4xl text-[#241711] sm:text-5xl">
@@ -363,7 +390,7 @@ export default function Home() {
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#76685c]">
                 Taste is subjective, but tradition is universal. See why
-                thousands choose Lusumbuko Pala for their cultural celebrations.
+                visitors choose Lusumbuko Women&apos;s Club for their cultural celebrations.
               </p>
             </div>
             <a
@@ -374,11 +401,11 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="home-reveal-stagger mt-10 grid gap-6 lg:grid-cols-3">
             {testimonials.map((testimonial, index) => (
               <article
                 key={testimonial.name}
-                className="rounded-[1.6rem] border border-[#efe2d7] bg-white p-7 shadow-[0_16px_40px_rgba(65,34,13,0.06)]"
+                className="rounded-[1.6rem] border border-[#efe2d7] bg-white p-7 shadow-[0_16px_40px_rgba(65,34,13,0.06)] transition duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(65,34,13,0.12)]"
               >
                 <p className="text-lg tracking-[0.25em] text-[#d75a1f]">★★★★★</p>
                 <p className="mt-5 text-sm leading-8 text-[#5b4b3f]">
@@ -404,7 +431,7 @@ export default function Home() {
       </section>
 
       <section className="relative z-0 border-y border-[#eadbcf] bg-[#fffaf5] py-16">
-        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+        <div className="home-reveal home-reveal-stagger mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#efc2aa] text-[#d75a1f]">
@@ -432,15 +459,15 @@ export default function Home() {
               </h2>
             </div>
             <a href="#footer" className="text-sm font-semibold text-[#d75a1f]">
-              @LusumbukoPala ↗
+              Lusumbuko Women&apos;s Club ↗
             </a>
           </div>
 
-          <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="home-reveal-stagger mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
             {gramTiles.map((tile, index) => (
               <div
                 key={tile}
-                className="aspect-square overflow-hidden rounded-[1.2rem] shadow-[0_16px_35px_rgba(48,25,8,0.12)]"
+                className="aspect-square overflow-hidden rounded-[1.2rem] shadow-[0_16px_35px_rgba(48,25,8,0.12)] transition duration-500 ease-out motion-safe:hover:scale-[1.025] hover:shadow-[0_22px_42px_rgba(48,25,8,0.2)]"
                 style={{
                   backgroundImage: `${tile}`,
                   backgroundPosition: "center center",
@@ -456,14 +483,14 @@ export default function Home() {
       </section>
 
       <section className="relative z-0 bg-[#d7541b] py-16 text-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+        <div className="home-reveal home-reveal-stagger mx-auto flex max-w-6xl flex-col gap-10 px-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
           <div className="max-w-xl">
             <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
               Join the Lusumbuko Family
             </h2>
             <p className="mt-4 text-sm leading-7 text-white/85">
               Receive exclusive heritage recipes, cultural insights, and early
-              access to our seasonal Pala invitations.
+              access to seasonal invitations from the club.
             </p>
           </div>
 
@@ -483,7 +510,9 @@ export default function Home() {
         </div>
       </section>
 
-      <SiteFooter id="footer" showSocialIcons />
+      <div className="home-reveal">
+        <SiteFooter id="footer" showSocialIcons />
+      </div>
     </main>
   );
 }
