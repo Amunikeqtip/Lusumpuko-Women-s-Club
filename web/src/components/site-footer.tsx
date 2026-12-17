@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type SiteFooterProps = {
@@ -21,7 +22,15 @@ export function SiteFooter({
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="text-[#d75a1f]">◇</span>
+              <Image
+                src="/lusumpuko-womens-club-logo.png"
+                alt=""
+                aria-hidden="true"
+                width={56}
+                height={56}
+                sizes="56px"
+                className="h-14 w-14 shrink-0 object-contain"
+              />
               <p className="font-[family-name:var(--font-display)] text-2xl text-[#271913]">
                 Lusumbuko Women&apos;s Club
               </p>

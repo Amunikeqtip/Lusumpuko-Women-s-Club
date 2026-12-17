@@ -2,6 +2,8 @@
 
 A modern Next.js website for Lusumbuko Women's Club, built as a small workspace app with a polished heritage-inspired landing experience.
 
+For the full system overview, PayPal setup, REST routes, email settings, and deployment notes, see the [repository README](../README.md).
+
 ## Tech Stack
 
 - Next.js 16.2.4
