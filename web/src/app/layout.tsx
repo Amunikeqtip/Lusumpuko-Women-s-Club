@@ -10,9 +10,12 @@ export const metadata: Metadata = {
   description:
     "Meet Lusumbuko Women's Club in Victoria Falls. Discover traditional food, culture, community work, and ways to visit or support the women.",
   icons: {
-    icon: "/lwc-favicon.svg",
-    shortcut: "/lwc-favicon.svg",
-    apple: "/lwc-favicon.svg",
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/lwc-favicon.png", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/lwc-favicon.png",
   },
 };
 
