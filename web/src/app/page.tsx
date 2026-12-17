@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import Script from "next/script";
 import { useEffect } from "react";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
@@ -35,27 +36,6 @@ const discoverCards = [
     href: "/stories",
     palette: "from-[#62411d] via-[#b17d35] to-[#1f1208]",
     image: lwcUrl(LWC.foodBreakfastTray),
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "The Ndebele Pala felt like a homecoming. The depth of flavour was unmatched and deeply comforting.",
-    name: "Samuel M.",
-    city: "Harare",
-  },
-  {
-    quote:
-      "The care in every dish stands out immediately. It felt refined while still honoring tradition.",
-    name: "Elena K.",
-    city: "Aliwal North",
-  },
-  {
-    quote:
-      "Hosting with Lusumbuko felt personal and warm. The food was beautifully presented and truly memorable.",
-    name: "Themba Z.",
-    city: "Cape Town",
   },
 ];
 
@@ -463,40 +443,15 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="home-reveal-stagger mt-10 grid gap-6 lg:grid-cols-3">
-            {testimonials.map((testimonial, index) => (
-              <article
-                key={testimonial.name}
-                className="rounded-2xl border border-[#dadce0] bg-white p-6 shadow-[0_2px_8px_rgba(60,64,67,0.12)] transition duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(60,64,67,0.16)]"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8f0fe] text-sm font-semibold text-[#1a73e8]">
-                      {String.fromCharCode(65 + index)}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-[#202124]">
-                        {testimonial.name}
-                      </p>
-                      <p className="text-xs text-[#5f6368]">{testimonial.city}</p>
-                    </div>
-                  </div>
-                  <span className="font-sans text-lg font-bold tracking-tight text-[#4285f4]" aria-hidden="true">
-                    G
-                  </span>
-                </div>
-                <div
-                  role="img"
-                  aria-label="5 out of 5 stars"
-                  className="mt-5 text-base tracking-[0.15em] text-[#fbbc04]"
-                >
-                  ★★★★★
-                </div>
-                <p className="mt-4 text-sm leading-7 text-[#3c4043]">
-                  &quot;{testimonial.quote}&quot;
-                </p>
-              </article>
-            ))}
+          <div className="mt-10 min-h-[240px]">
+            <Script
+              src="https://elfsightcdn.com/platform.js"
+              strategy="afterInteractive"
+            />
+            <div
+              className="elfsight-app-9e38dfcb-77bd-4e50-9d87-f148557c4d82"
+              data-elfsight-app-lazy
+            />
           </div>
         </div>
       </section>
