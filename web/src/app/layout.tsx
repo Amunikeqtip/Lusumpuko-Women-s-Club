@@ -7,7 +7,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://lusumpuko.com",
   ),
   title: "Lusumbuko Women's Club",
-  description: "A warm cultural dining landing page for Lusumbuko Pala.",
+  description:
+    "Meet Lusumbuko Women's Club in Victoria Falls. Discover traditional food, culture, community work, and ways to visit or support the women.",
   icons: {
     icon: "/lwc-favicon.svg",
     shortcut: "/lwc-favicon.svg",

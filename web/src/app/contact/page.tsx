@@ -40,9 +40,25 @@ export default function ContactPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#968273]">
                     {label}
                   </p>
-                  <p className="mt-1 whitespace-pre-line text-[1.05rem] font-semibold leading-8 text-[#241711]">
-                    {value}
-                  </p>
+                  {label === "Call Us" ? (
+                    <a
+                      href="tel:+263772898470"
+                      className="mt-1 inline-flex whitespace-pre-line text-[1.05rem] font-semibold leading-8 text-[#241711] transition hover:text-[#d75a1f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d75a1f]"
+                    >
+                      {value}
+                    </a>
+                  ) : label === "Email" ? (
+                    <a
+                      href="mailto:info@lusumpuko.com"
+                      className="mt-1 inline-flex whitespace-pre-line text-[1.05rem] font-semibold leading-8 text-[#241711] transition hover:text-[#d75a1f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d75a1f]"
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="mt-1 whitespace-pre-line text-[1.05rem] font-semibold leading-8 text-[#241711]">
+                      {value}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

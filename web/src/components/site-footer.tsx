@@ -30,19 +30,12 @@ export function SiteFooter({
               Preserving the legacy of traditional Pala through authentic
               flavors and cultural storytelling.
             </p>
-            <div className="mt-6 flex max-w-sm gap-3">
-              <input
-                type="email"
-                placeholder="Email Address"
-                className="h-12 flex-1 rounded-full border border-[#eadbce] bg-white px-4 text-sm outline-none placeholder:text-[#9c8778]"
-              />
-              <button
-                type="button"
-                className="rounded-full bg-[#d75a1f] px-5 text-sm font-semibold text-white"
-              >
-                Join
-              </button>
-            </div>
+            <a
+              href="mailto:info@lusumpuko.com"
+              className="mt-6 inline-flex rounded-full bg-[#d75a1f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#bf4a13]"
+            >
+              Contact the club
+            </a>
           </div>
 
           <div>
@@ -150,9 +143,11 @@ export function SiteFooter({
                   </svg>
                 </a>
                 <a
-                  href="#footer"
+                  href="https://www.facebook.com/profile.php?id=100076000772713&locale=sl_SI#"
                   aria-label="Facebook"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[#efc2aa] transition hover:bg-[#fff1e8]"
+                  target="_blank"
+                  rel="noreferrer"
                 >
                   <svg
                     aria-hidden="true"
@@ -188,9 +183,6 @@ export function SiteFooter({
             </Link>
             <Link href="/#footer" className={legalLinkClassName}>
               Terms of Service
-            </Link>
-            <Link href="/sitemap" className={legalLinkClassName}>
-              Sitemap
             </Link>
           </div>
         </div>
